@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 public class MusicLibraryScreen extends Screen {
@@ -384,18 +384,9 @@ public class MusicLibraryScreen extends Screen {
      */
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
 
-        super.extractRenderState(
-                graphics,
-                mouseX,
-                mouseY,
-                delta
-        );
+        super.extractRenderState(graphics);
 
         int centerX =
                 this.width / 2;
@@ -693,7 +684,7 @@ public class MusicLibraryScreen extends Screen {
             int coverY = y;
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    net.minecraft.client.gui.GuiPipeline.TEXTURED,
                     coverTexture,
                     coverX,
                     coverY,
@@ -790,7 +781,7 @@ public class MusicLibraryScreen extends Screen {
                             ) / 2;
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    net.minecraft.client.gui.GuiPipeline.TEXTURED,
                     coverTexture,
                     coverX,
                     coverY,

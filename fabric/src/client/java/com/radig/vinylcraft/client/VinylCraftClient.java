@@ -22,7 +22,15 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 
 import com.radig.vinylcraft.item.ModItems;
@@ -139,22 +147,10 @@ public class VinylCraftClient implements ClientModInitializer {
                 }
         );
 
-        BlockEntityRenderers.register(
-                ModBlockEntities.VINYL_PLAYER,
-                VinylPlayerBlockEntityRenderer::new
-        );
-
-        BlockEntityRenderers.register(
-                ModBlockEntities.VINYL_RECORDER,
-                VinylRecorderBlockEntityRenderer::new
-        );
-
-        BlockEntityRenderers.register(
-                ModBlockEntities.ALBUM_FRAME,
-                AlbumFrameBlockEntityRenderer::new
-        );
-
-        /*
+        registerBlockEntityRenderer(ModBlockEntities.VINYL_PLAYER, VinylPlayerBlockEntityRenderer::new);
+        registerBlockEntityRenderer(ModBlockEntities.VINYL_RECORDER, VinylRecorderBlockEntityRenderer::new);
+        registerBlockEntityRenderer(ModBlockEntities.ALBUM_FRAME, AlbumFrameBlockEntityRenderer::new);
+/*
          * Conectamos el BlockEntity común
          * con el sistema de audio del cliente.
          */
@@ -513,4 +509,17 @@ public class VinylCraftClient implements ClientModInitializer {
                         )
                 );
 
-        }
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            BlockEntityType<T> type,
+            BlockEntityRendererProvider<T, S> provider
+    ) {
+        Registry.register(
+                BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                ResourceKey.create(
+                        ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)
+                ),
+                provider
+        );
+    }
+}

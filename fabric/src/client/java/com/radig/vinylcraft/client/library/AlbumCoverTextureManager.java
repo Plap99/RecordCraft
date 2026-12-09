@@ -3,7 +3,6 @@ package com.radig.vinylcraft.client.library;
 import com.mojang.blaze3d.platform.NativeImage;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
@@ -24,6 +23,9 @@ public final class AlbumCoverTextureManager {
             new HashMap<>();
 
     private static final Map<Identifier, CoverSize> TEXTURE_SIZES =
+            new HashMap<>();
+
+    private static final Map<Identifier, FabricAlbumCoverTextureProvider> TEXTURE_PROVIDERS =
             new HashMap<>();
 
     public record CoverSize(int width, int height) {
@@ -68,22 +70,14 @@ public final class AlbumCoverTextureManager {
                                     + nextTextureId++
                     );
 
-            DynamicTexture texture =
-                    new DynamicTexture(
-                            () ->
-                                    "VinylCraft album cover: "
-                                            + cacheKey,
-                            image
-                    );
-
             TextureManager textureManager =
                     Minecraft
                             .getInstance()
                             .getTextureManager();
 
-            textureManager.register(
+            TEXTURE_PROVIDERS.put(
                     textureId,
-                    texture
+                    FabricAlbumCoverTextureProvider.register(textureManager, textureId, image)
             );
 
             TEXTURE_CACHE.put(
@@ -328,13 +322,16 @@ public final class AlbumCoverTextureManager {
                 TEXTURE_CACHE.values()
         ) {
 
-            textureManager.release(
-                    textureId
-            );
+            textureManager.release(textureId);
+            FabricAlbumCoverTextureProvider provider = TEXTURE_PROVIDERS.remove(textureId);
+            if (provider != null) {
+                provider.close();
+            }
         }
 
         TEXTURE_CACHE.clear();
         TEXTURE_SIZES.clear();
+        TEXTURE_PROVIDERS.clear();
 
         nextTextureId = 0;
 

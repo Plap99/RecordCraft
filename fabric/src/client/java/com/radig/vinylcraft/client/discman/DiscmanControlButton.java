@@ -46,11 +46,7 @@ public final class DiscmanControlButton extends Button {
     }
 
     @Override
-    protected void extractContents(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
 
         int fillColor;
         int borderColor;
@@ -61,7 +57,7 @@ public final class DiscmanControlButton extends Button {
             borderColor = 0xFF555555;
             textColor = 0xFF8F8F8F;
         } else {
-            boolean hover = this.isHoveredOrFocused();
+            boolean hover = this.isHighlighted();
 
             switch (theme) {
                 case RED -> {

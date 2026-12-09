@@ -37,10 +37,10 @@ Key bindings can also be changed from Minecraft's Controls settings.
 
 ## 📋 Requirements
 
-- Minecraft Java Edition **26.2** or **26.3**
+- Fabric build: Minecraft Java Edition **26.4**
 - Java **25**
 - Fabric builds require Fabric Loader and Fabric API
-- Forge builds require Forge **65.1.6+** for Minecraft 26.2 or **66.1.8+** for Minecraft 26.3
+- Forge build remains on Minecraft **26.3** and Forge **66.1.8+**; Forge 26.4 support awaits a complete stable release.
 
 ## 🧱 Project layout
 

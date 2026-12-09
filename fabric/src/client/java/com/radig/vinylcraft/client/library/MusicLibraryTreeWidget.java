@@ -144,11 +144,7 @@ public class MusicLibraryTreeWidget
 
 
     @Override
-    protected void extractWidgetRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 
         graphics.fill(
                 getX(),

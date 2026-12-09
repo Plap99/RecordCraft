@@ -2,7 +2,6 @@ package com.radig.vinylcraft.client.mixin;
 
 import com.radig.vinylcraft.client.render.VinylPlaybackHud;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 
@@ -20,7 +19,6 @@ public class HudMixin {
     )
     private void vinylcraft$extractPlaybackHud(
             GuiGraphicsExtractor graphics,
-            DeltaTracker deltaTracker,
             CallbackInfo callbackInfo) {
 
         VinylPlaybackHud.extractRenderState(graphics);

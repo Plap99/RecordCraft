@@ -13,7 +13,7 @@ import com.radig.vinylcraft.music.TrackData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 /** HUD multifuente de reproducción de VinylCraft. */
@@ -529,7 +529,7 @@ public final class VinylPlaybackHud {
         int tint = argb(alpha, 0xFFFFFF);
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                net.minecraft.client.gui.GuiPipeline.TEXTURED,
                 texture,
                 x + (size - drawWidth) / 2,
                 y + (size - drawHeight) / 2,

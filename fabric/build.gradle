@@ -8,6 +8,13 @@ base {
 }
 
 sourceSets.main.java.srcDir(rootProject.file('common/src/main/java'))
+sourceSets.main.java.exclude(
+    'com/radig/vinylcraft/block/entity/AlbumFrameBlockEntity.java',
+    'com/radig/vinylcraft/block/entity/VinylPlayerBlockEntity.java',
+    'com/radig/vinylcraft/block/entity/VinylRecorderBlockEntity.java',
+    'com/radig/vinylcraft/inventory/DiscmanAccessorySlot.java'
+)
+sourceSets.main.java.srcDir('src/main/mc26.4/java')
 sourceSets.main.resources.srcDir(rootProject.file('common/src/main/resources'))
 
 loom {

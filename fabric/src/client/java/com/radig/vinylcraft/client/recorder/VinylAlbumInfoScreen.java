@@ -19,7 +19,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -330,11 +330,11 @@ public final class VinylAlbumInfoScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+
+        var client = net.minecraft.client.Minecraft.getInstance();
+        double mouseX = client.mouseHandler.getScaledXPos(client.getWindow());
+        double mouseY = client.mouseHandler.getScaledYPos(client.getWindow());
 
         AlbumData album = currentAlbum();
         Layout layout = getLayout();
@@ -363,7 +363,7 @@ public final class VinylAlbumInfoScreen extends Screen {
                     layout.top() + 20,
                     0xFFFF9999
             );
-            super.extractRenderState(graphics, mouseX, mouseY, delta);
+            super.extractRenderState(graphics);
             return;
         }
 
@@ -490,7 +490,7 @@ public final class VinylAlbumInfoScreen extends Screen {
         }
 
         /* Los widgets se extraen al final para que el panel no los oscurezca. */
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
     }
 
     private void drawOutline(
@@ -529,7 +529,7 @@ public final class VinylAlbumInfoScreen extends Screen {
 
             if (texture != null) {
                 graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        net.minecraft.client.gui.GuiPipeline.TEXTURED,
                         texture,
                         x,
                         y,
@@ -607,7 +607,7 @@ public final class VinylAlbumInfoScreen extends Screen {
             int trackIndex = scroll + row;
             boolean valid = album != null && trackIndex < album.trackCount();
 
-            button.visible = valid;
+            button.setVisible(valid);
             button.active = valid;
         }
     }

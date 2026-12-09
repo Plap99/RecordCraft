@@ -26,7 +26,7 @@ import com.radig.vinylcraft.platform.RecordCraftPaths;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -510,11 +510,7 @@ public class VinylRecorderCoverScreen extends Screen {
     }
 
     @Override
-        public void extractRenderState(
-                GuiGraphicsExtractor graphics,
-                int mouseX,
-                int mouseY,
-                float delta) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
 
         Layout layout = getLayout();
 
@@ -529,12 +525,7 @@ public class VinylRecorderCoverScreen extends Screen {
         );
 
         // Widgets encima del fondo.
-        super.extractRenderState(
-                graphics,
-                mouseX,
-                mouseY,
-                delta
-        );
+        super.extractRenderState(graphics);
 
         graphics.centeredText(
                 this.font,
@@ -675,7 +666,7 @@ public class VinylRecorderCoverScreen extends Screen {
         }
 
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                net.minecraft.client.gui.GuiPipeline.TEXTURED,
                 texture,
                 x + (size - drawWidth) / 2,
                 y + (size - drawHeight) / 2,
