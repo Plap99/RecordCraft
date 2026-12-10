@@ -12,7 +12,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -38,8 +37,12 @@ public abstract class InventoryScreenMixin {
     @Unique private static final int SLIDER_WIDTH = CONTROL_BLOCK_WIDTH + 2;
     @Unique private static final int SLIDER_HEIGHT = 10;
 
-    @Inject(method = "init", at = @At("TAIL"))
-    private void vinylcraft$addDiscmanControls(CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At("HEAD"))
+    private void vinylcraft$addDiscmanControls(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        if (vinylcraft$volumeSlider != null) {
+            vinylcraft$refreshDiscmanControls();
+            return;
+        }
         InventoryScreen self = (InventoryScreen) (Object) this;
         AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) self;
         ScreenInvoker screen = (ScreenInvoker) self;
@@ -98,21 +101,16 @@ public abstract class InventoryScreenMixin {
         vinylcraft$refreshDiscmanControls();
     }
 
-    @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void vinylcraft$refreshBeforeRender(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-        vinylcraft$refreshDiscmanControls();
-    }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void vinylcraft$drawDiscmanHudOverInventory(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+            GuiGraphicsExtractor graphics, CallbackInfo ci) {
         VinylPlaybackHud.extractDiscmanInventoryRenderState(graphics);
     }
 
     @Inject(method = "extractBackground", at = @At("TAIL"))
     private void vinylcraft$drawDiscmanSlotsAndCraftingPatch(
-            GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+            GuiGraphicsExtractor graphics, CallbackInfo ci) {
 
         InventoryScreen self = (InventoryScreen) (Object) this;
         AbstractContainerScreenAccessor accessor = (AbstractContainerScreenAccessor) self;
@@ -122,7 +120,7 @@ public abstract class InventoryScreenMixin {
         /* Slots extra: Audífonos, Discman y Vinilo. */
         for (int y : new int[]{7, 25, 43}) {
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    net.minecraft.client.gui.GuiPipeline.TEXTURED,
                     AbstractContainerScreen.INVENTORY_LOCATION,
                     left + 76, top + y,
                     76.0F, 61.0F,
@@ -152,7 +150,7 @@ public abstract class InventoryScreenMixin {
 
         /* Flecha vanilla movida arriba. */
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                net.minecraft.client.gui.GuiPipeline.TEXTURED,
                 AbstractContainerScreen.INVENTORY_LOCATION,
                 left + 133, top + 19,
                 133.0F, 30.0F,
@@ -161,7 +159,7 @@ public abstract class InventoryScreenMixin {
 
         /* Marco del resultado movido arriba. */
         graphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                net.minecraft.client.gui.GuiPipeline.TEXTURED,
                 AbstractContainerScreen.INVENTORY_LOCATION,
                 left + 153, top + 17,
                 152.0F, 27.0F,

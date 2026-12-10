@@ -114,13 +114,9 @@ public final class VinylTextEditScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
 
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
 
         graphics.centeredText(
                 font,

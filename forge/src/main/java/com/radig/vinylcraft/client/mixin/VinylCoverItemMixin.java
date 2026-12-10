@@ -8,7 +8,7 @@ import com.radig.vinylcraft.item.VinylData;
 import com.radig.vinylcraft.music.AlbumData;
 import com.radig.vinylcraft.music.ModAlbums;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -57,7 +57,7 @@ public abstract class VinylCoverItemMixin {
 
             GuiGraphicsExtractor gui = (GuiGraphicsExtractor) (Object) this;
             gui.blit(
-                RenderPipelines.GUI_TEXTURED, texture,
+                net.minecraft.client.gui.GuiPipeline.TEXTURED, texture,
                 x, y,
                 0.0F, 0.0F,
                 16, 16, 16, 16

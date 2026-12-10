@@ -39,11 +39,7 @@ public final class RecorderColorButton extends Button {
     }
 
     @Override
-    protected void extractContents(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
 
         int fillColor;
         int borderColor;
@@ -54,7 +50,7 @@ public final class RecorderColorButton extends Button {
             borderColor = 0xFF595959;
             textColor = 0xFF929292;
         } else if (theme == Theme.GREEN) {
-            if (this.isHoveredOrFocused()) {
+            if (this.isHighlighted()) {
                 fillColor = 0xFF2F9B4E;
                 borderColor = 0xFF73D68C;
             } else {
@@ -63,7 +59,7 @@ public final class RecorderColorButton extends Button {
             }
             textColor = 0xFFFFFFFF;
         } else if (theme == Theme.RED) {
-            if (this.isHoveredOrFocused()) {
+            if (this.isHighlighted()) {
                 fillColor = 0xFFE04444;
                 borderColor = 0xFFFF8A8A;
             } else {
@@ -72,7 +68,7 @@ public final class RecorderColorButton extends Button {
             }
             textColor = 0xFFFFFFFF;
         } else {
-            if (this.isHoveredOrFocused()) {
+            if (this.isHighlighted()) {
                 fillColor = 0xFF4A4A4A;
                 borderColor = 0xFFB8B8B8;
             } else {

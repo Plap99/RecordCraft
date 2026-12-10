@@ -368,11 +368,7 @@ public class VinylRecorderScreen extends Screen {
     }
 
     @Override
-        public void extractRenderState(
-                GuiGraphicsExtractor graphics,
-                int mouseX,
-                int mouseY,
-                float delta) {
+        public void extractRenderState(GuiGraphicsExtractor graphics) {
 
         Layout layout = getLayout();
 
@@ -388,12 +384,7 @@ public class VinylRecorderScreen extends Screen {
         );
 
         // Ahora extraemos los widgets encima de nuestros fondos.
-        super.extractRenderState(
-                graphics,
-                mouseX,
-                mouseY,
-                delta
-        );
+        super.extractRenderState(graphics);
 
         graphics.centeredText(
                 this.font,

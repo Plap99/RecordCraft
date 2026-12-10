@@ -32,6 +32,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.core.Registry;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
 
@@ -87,11 +92,9 @@ public final class ForgeRecordCraftClient {
             event.registerLayerDefinition(BecoyaAccessoriesLayer.HEADPHONES_LAYER, BecoyaAccessoryModel::createHeadphonesLayer);
             event.registerLayerDefinition(BecoyaAccessoriesLayer.CABLE_LAYER, BecoyaAccessoryModel::createCableLayer);
         });
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(event -> {
-            event.registerBlockEntityRenderer(ModBlockEntities.VINYL_PLAYER, VinylPlayerBlockEntityRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.VINYL_RECORDER, VinylRecorderBlockEntityRenderer::new);
-            event.registerBlockEntityRenderer(ModBlockEntities.ALBUM_FRAME, AlbumFrameBlockEntityRenderer::new);
-        });
+        registerBlockEntityRenderer(VinylCraft.id("vinyl_player"), VinylPlayerBlockEntityRenderer::new);
+        registerBlockEntityRenderer(VinylCraft.id("vinyl_recorder"), VinylRecorderBlockEntityRenderer::new);
+        registerBlockEntityRenderer(VinylCraft.id("album_frame"), AlbumFrameBlockEntityRenderer::new);
         EntityRenderersEvent.AddLayers.BUS.addListener(event -> {
             for (var modelType : event.getModelTypes()) {
                 var renderer = event.getPlayerRenderer(modelType);
@@ -101,6 +104,10 @@ public final class ForgeRecordCraftClient {
         });
     }
 
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            net.minecraft.resources.Identifier id, BlockEntityRendererProvider<T, S> provider) {
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, id, provider);
+    }
     private static void appendVinylTooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();
         var lines = event.getToolTip();

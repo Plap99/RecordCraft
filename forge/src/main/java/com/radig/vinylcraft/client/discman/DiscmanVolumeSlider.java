@@ -64,11 +64,7 @@ public final class DiscmanVolumeSlider extends AbstractSliderButton {
     }
 
     @Override
-    public void extractWidgetRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 
         int left = getX();
         int top = getY();

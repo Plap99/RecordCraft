@@ -17,7 +17,7 @@ import com.radig.vinylcraft.platform.RecordCraftClientNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -100,11 +100,7 @@ public final class DiscmanScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
 
         refreshControls();
 
@@ -115,7 +111,7 @@ public final class DiscmanScreen extends Screen {
          */
         drawPanel(graphics);
 
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
     }
 
     private void drawPanel(GuiGraphicsExtractor graphics) {
@@ -415,7 +411,7 @@ public final class DiscmanScreen extends Screen {
 
             if (texture != null) {
                 graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        net.minecraft.client.gui.GuiPipeline.TEXTURED,
                         texture,
                         x,
                         y,

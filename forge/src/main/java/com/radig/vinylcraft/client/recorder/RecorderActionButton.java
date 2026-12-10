@@ -32,11 +32,7 @@ public final class RecorderActionButton extends Button {
     }
 
     @Override
-    protected void extractContents(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
 
         int fillColor;
         int borderColor;
@@ -46,7 +42,7 @@ public final class RecorderActionButton extends Button {
             fillColor = 0xCC4A2525;
             borderColor = 0xFF6B4747;
             textColor = 0xFFB8A0A0;
-        } else if (this.isHoveredOrFocused()) {
+        } else if (this.isHighlighted()) {
             fillColor = 0xFFE04444;
             borderColor = 0xFFFF8A8A;
             textColor = 0xFFFFFFFF;
