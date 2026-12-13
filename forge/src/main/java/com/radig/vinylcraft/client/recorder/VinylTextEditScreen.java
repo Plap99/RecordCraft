@@ -57,7 +57,7 @@ public final class VinylTextEditScreen extends Screen {
 
         addRenderableWidget(
                 Button.builder(
-                        Component.literal("Cancelar"),
+                        Component.translatable("gui.recordcraft.cancel"),
                         button -> closeToParent()
                 )
                 .bounds(
@@ -75,7 +75,7 @@ public final class VinylTextEditScreen extends Screen {
                         y + 34,
                         buttonWidth,
                         20,
-                        Component.literal("Guardar"),
+                        Component.translatable("gui.recordcraft.save"),
                         button -> save(),
                         RecorderColorButton.Theme.GREEN
                 )

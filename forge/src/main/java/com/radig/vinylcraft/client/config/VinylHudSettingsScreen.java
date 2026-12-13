@@ -11,7 +11,7 @@ public final class VinylHudSettingsScreen extends Screen {
 
 
     public VinylHudSettingsScreen() {
-        super(Component.literal("RecordCraft - Configuración"));
+        super(Component.translatable("screen.recordcraft.hud.title"));
     }
 
     @Override
@@ -65,7 +65,7 @@ public final class VinylHudSettingsScreen extends Screen {
         addRenderableWidget(new MusicVolumeSlider(xRight, y + 78, controlWidth, 20));
 
         addRenderableWidget(
-                Button.builder(Component.literal("Cerrar"), button -> onClose())
+                Button.builder(Component.translatable("gui.recordcraft.close"), button -> onClose())
                 .bounds(
                         width / 2 - 65,
                         Math.min(height - 30, y + 146),
@@ -77,27 +77,20 @@ public final class VinylHudSettingsScreen extends Screen {
     }
 
     private Component enabledMessage() {
-        return Component.literal(
-                "HUD: " + (VinylHudConfig.isEnabled() ? "Activado" : "Desactivado")
-        );
+        return Component.translatable("screen.recordcraft.hud.enabled", Component.translatable(
+                VinylHudConfig.isEnabled() ? "options.on" : "options.off"));
     }
 
     private Component positionMessage() {
-        return Component.literal(
-                "Posición: " + VinylHudConfig.getPosition().label()
-        );
+        return Component.translatable("screen.recordcraft.hud.position", VinylHudConfig.getPosition().label());
     }
 
     private Component alphaModeMessage() {
-        return Component.literal(
-                "Transparencia: " + VinylHudConfig.getAlphaMode().label()
-        );
+        return Component.translatable("screen.recordcraft.hud.transparency", VinylHudConfig.getAlphaMode().label());
     }
 
     private Component sourceModeMessage() {
-        return Component.literal(
-                "Fuentes: " + VinylHudConfig.getSourceMode().label()
-        );
+        return Component.translatable("screen.recordcraft.hud.sources", VinylHudConfig.getSourceMode().label());
     }
 
     @Override
@@ -111,7 +104,7 @@ public final class VinylHudSettingsScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "RecordCraft - Configuración",
+                Component.translatable("screen.recordcraft.hud.title"),
                 this.width / 2,
                 20,
                 0xFFFFFFFF
@@ -152,7 +145,7 @@ public final class VinylHudSettingsScreen extends Screen {
                     VinylHudConfig.MIN_SCALE,
                     VinylHudConfig.MAX_SCALE
             );
-            setMessage(Component.literal("Tamaño: " + Math.round(scale * 100.0F) + "%"));
+            setMessage(Component.translatable("screen.recordcraft.hud.scale", Math.round(scale * 100.0F)));
         }
 
         @Override
@@ -193,7 +186,7 @@ public final class VinylHudSettingsScreen extends Screen {
                     VinylHudConfig.MIN_ALPHA,
                     VinylHudConfig.MAX_ALPHA
             );
-            setMessage(Component.literal("Opacidad: " + Math.round(alpha * 100.0F) + "%"));
+            setMessage(Component.translatable("screen.recordcraft.hud.opacity", Math.round(alpha * 100.0F)));
         }
 
         @Override
@@ -234,7 +227,7 @@ public final class VinylHudSettingsScreen extends Screen {
                     VinylHudConfig.MIN_HUD_SOURCES,
                     VinylHudConfig.MAX_HUD_SOURCES
             );
-            setMessage(Component.literal("Tarjetas simultáneas: " + count));
+            setMessage(Component.translatable("screen.recordcraft.hud.max_sources", count));
         }
 
         @Override
@@ -272,9 +265,7 @@ public final class VinylHudSettingsScreen extends Screen {
         protected void updateMessage() {
             float distance = denormalizeDistance(value);
             setMessage(
-                    Component.literal(
-                            "Distancia de audio: " + Math.round(distance) + " bloques"
-                    )
+                    Component.translatable("screen.recordcraft.audio.distance", Math.round(distance))
             );
         }
 
@@ -311,9 +302,7 @@ public final class VinylHudSettingsScreen extends Screen {
                     VinylHudConfig.MAX_MUSIC_VOLUME
             );
             setMessage(
-                    Component.literal(
-                            "Volumen de música: " + Math.round(volume * 100.0F) + "%"
-                    )
+                    Component.translatable("screen.recordcraft.audio.volume", Math.round(volume * 100.0F))
             );
         }
 

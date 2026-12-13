@@ -35,7 +35,7 @@ public final class DiscmanVolumeSlider extends AbstractSliderButton {
     @Override
     protected void updateMessage() {
         int percent = (int) Math.round(this.value * 100.0D);
-        setMessage(Component.literal("Volumen " + percent + "%"));
+        setMessage(Component.translatable("gui.recordcraft.volume", percent));
     }
 
     @Override

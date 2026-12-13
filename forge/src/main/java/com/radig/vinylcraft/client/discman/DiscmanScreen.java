@@ -32,7 +32,7 @@ public final class DiscmanScreen extends Screen {
     private Button nextButton;
 
     public DiscmanScreen() {
-        super(Component.literal("Becoya's Module - Discman"));
+        super(Component.translatable("screen.recordcraft.discman.title"));
     }
 
     @Override
@@ -66,7 +66,7 @@ public final class DiscmanScreen extends Screen {
         ).bounds(controlsX + (buttonWidth + gap) * 3, controlsY, buttonWidth, 20).build());
 
         insertEjectButton = addRenderableWidget(Button.builder(
-                Component.literal("Insertar vinilo"),
+                Component.translatable("gui.recordcraft.insert_vinyl"),
                 button -> {
                     ItemStack discman = equippedDiscman();
 
@@ -89,7 +89,7 @@ public final class DiscmanScreen extends Screen {
         ).build());
 
         addRenderableWidget(Button.builder(
-                Component.literal("Cerrar"),
+                Component.translatable("gui.recordcraft.close"),
                 button -> onClose()
         ).bounds(
                 layout.left + layout.panelWidth / 2 - 65,
@@ -129,7 +129,7 @@ public final class DiscmanScreen extends Screen {
         graphics.fill(left, top, right, bottom, 0xD9000000);
         graphics.centeredText(
                 font,
-                "Becoya's Module - Discman",
+                Component.translatable("screen.recordcraft.discman.title").getString(),
                 width / 2,
                 top + 10,
                 0xFFFFFFFF
@@ -140,14 +140,14 @@ public final class DiscmanScreen extends Screen {
         if (discman.isEmpty()) {
             graphics.centeredText(
                     font,
-                    "No hay un Discman equipado",
+                    Component.translatable("screen.recordcraft.discman.not_equipped").getString(),
                     width / 2,
                     layout.contentTop + 20,
                     0xFFFF8888
             );
             graphics.centeredText(
                     font,
-                    "Sostén uno y haz clic derecho para equiparlo.",
+                    Component.translatable("screen.recordcraft.discman.equip_hint").getString(),
                     width / 2,
                     layout.contentTop + 40,
                     0xFFAAAAAA
@@ -157,7 +157,7 @@ public final class DiscmanScreen extends Screen {
 
         graphics.text(
                 font,
-                "Equipado",
+                Component.translatable("screen.recordcraft.discman.equipped").getString(),
                 left + 16,
                 top + 28,
                 0xFF77FF99,
@@ -167,14 +167,14 @@ public final class DiscmanScreen extends Screen {
         if (!DiscmanData.hasVinyl(discman)) {
             graphics.centeredText(
                     font,
-                    "Sin vinilo",
+                    Component.translatable("screen.recordcraft.discman.no_vinyl").getString(),
                     width / 2,
                     layout.contentTop + 24,
                     0xFFAAAAAA
             );
             graphics.centeredText(
                     font,
-                    "Ten un álbum grabado en el inventario y pulsa Insertar vinilo.",
+                    Component.translatable("screen.recordcraft.discman.insert_hint").getString(),
                     width / 2,
                     layout.contentTop + 44,
                     0xFF777777
@@ -188,7 +188,7 @@ public final class DiscmanScreen extends Screen {
         if (album == null || album.isEmpty()) {
             graphics.centeredText(
                     font,
-                    "Álbum no disponible en la biblioteca local",
+                    Component.translatable("screen.recordcraft.discman.album_unavailable").getString(),
                     width / 2,
                     layout.contentTop + 30,
                     0xFFFF8888
@@ -250,7 +250,7 @@ public final class DiscmanScreen extends Screen {
             );
             graphics.text(
                     font,
-                    "Pista " + (trackIndex + 1) + " de " + album.trackCount(),
+                    Component.translatable("screen.recordcraft.discman.track_count", trackIndex + 1, album.trackCount()).getString(),
                     textX,
                     coverY + 68,
                     0xFF888888,
@@ -300,7 +300,7 @@ public final class DiscmanScreen extends Screen {
         if (discman.isEmpty()) {
             setControlsEnabled(false);
             insertEjectButton.active = false;
-            insertEjectButton.setMessage(Component.literal("Insertar vinilo"));
+            insertEjectButton.setMessage(Component.translatable("gui.recordcraft.insert_vinyl"));
             return;
         }
 
