@@ -37,7 +37,7 @@ public final class VinylAlbumCoverEditScreen extends Screen {
     private AlbumCoverResolver.CoverResult candidate;
 
     public VinylAlbumCoverEditScreen(Screen parent, String albumId) {
-        super(Component.literal("Cambiar portada del álbum"));
+        super(Component.translatable("screen.recordcraft.cover_editor.title"));
         this.parent = parent;
         this.albumId = albumId;
     }
@@ -83,7 +83,7 @@ public final class VinylAlbumCoverEditScreen extends Screen {
                         buttonY,
                         buttonWidth,
                         20,
-                        Component.literal("Cancelar"),
+                        Component.translatable("gui.recordcraft.cancel"),
                         button -> closeToParent(),
                         RecorderColorButton.Theme.NEUTRAL
                 )
@@ -95,7 +95,7 @@ public final class VinylAlbumCoverEditScreen extends Screen {
                         buttonY,
                         buttonWidth,
                         20,
-                        Component.literal("+ Elegir"),
+                        Component.translatable("gui.recordcraft.select"),
                         button -> applyCover(),
                         RecorderColorButton.Theme.GREEN
                 )
@@ -322,7 +322,7 @@ public final class VinylAlbumCoverEditScreen extends Screen {
         } else {
             graphics.centeredText(
                     font,
-                    "Selecciona una imagen o una canción con portada",
+                    Component.translatable("screen.recordcraft.cover.select_image_hint").getString(),
                     panelX + panelWidth / 2,
                     previewY + 20,
                     0xFFAAAAAA

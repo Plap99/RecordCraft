@@ -105,33 +105,33 @@ public final class ForgeRecordCraftClient {
         var stack = event.getItemStack();
         var lines = event.getToolTip();
         if (stack.is(ModItems.DISCMAN)) {
-            lines.add(Component.literal("Reproductor portátil de vinilos").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("screen.recordcraft.player_portable").withStyle(ChatFormatting.GRAY));
             return;
         }
         if (stack.getItem() instanceof HeadphonesItem) {
-            lines.add(Component.literal("Audífonos estéreo").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("screen.recordcraft.headphones_stereo").withStyle(ChatFormatting.GRAY));
             return;
         }
         if (!stack.is(ModItems.BLANK_VINYL)) return;
         String albumId = VinylData.getAlbumId(stack);
         if (albumId == null) {
-            lines.add(Component.literal("Sin grabar").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("Usa este vinilo para crear un álbum").withStyle(ChatFormatting.DARK_GRAY));
+            lines.add(Component.translatable("screen.recordcraft.unrecorded").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("screen.recordcraft.unrecorded_hint").withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
         AlbumData album = ModAlbums.get(albumId);
         if (album == null) {
-            lines.add(Component.literal("Álbum no disponible en esta biblioteca").withStyle(ChatFormatting.RED));
+            lines.add(Component.translatable("screen.recordcraft.album_unavailable").withStyle(ChatFormatting.RED));
             return;
         }
         if (album.artist() != null && !album.artist().isBlank())
             lines.add(Component.literal(album.artist()).withStyle(ChatFormatting.GRAY));
         int tracks = album.trackCount();
-        lines.add(Component.literal(tracks + (tracks == 1 ? " pista" : " pistas")).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.literal(Component.translatable(tracks == 1 ? "screen.recordcraft.tracks.one" : "screen.recordcraft.tracks.many", tracks).getString()).withStyle(ChatFormatting.DARK_GRAY));
         long totalSeconds = album.totalDurationMillis() / 1000L;
         lines.add(Component.literal(String.format("%02d:%02d", totalSeconds / 60L, totalSeconds % 60L))
                 .withStyle(ChatFormatting.DARK_GRAY));
         int wallSize = VinylData.getWallSize(stack);
-        lines.add(Component.literal("Cuadro: " + wallSize + "x" + wallSize).withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.literal(Component.translatable("screen.recordcraft.frame", wallSize, wallSize).getString()).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

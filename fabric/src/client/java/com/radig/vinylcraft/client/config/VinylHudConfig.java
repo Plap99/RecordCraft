@@ -16,10 +16,10 @@ import com.radig.vinylcraft.platform.RecordCraftPaths;
 public final class VinylHudConfig {
 
     public enum Position {
-        TOP_LEFT("Superior izquierda"),
-        TOP_RIGHT("Superior derecha"),
-        BOTTOM_LEFT("Inferior izquierda"),
-        BOTTOM_RIGHT("Inferior derecha");
+        TOP_LEFT("config.vinylcraft.position.top_left"),
+        TOP_RIGHT("config.vinylcraft.position.top_right"),
+        BOTTOM_LEFT("config.vinylcraft.position.bottom_left"),
+        BOTTOM_RIGHT("config.vinylcraft.position.bottom_right");
 
         private final String label;
 
@@ -28,7 +28,7 @@ public final class VinylHudConfig {
         }
 
         public String label() {
-            return label;
+            return net.minecraft.network.chat.Component.translatable(label).getString();
         }
 
         public Position next() {
@@ -38,9 +38,9 @@ public final class VinylHudConfig {
     }
 
     public enum SourceMode {
-        ALL("Todas"),
-        DISCMAN_ONLY("Solo Discman"),
-        PLAYERS_ONLY("Solo reproductores");
+        ALL("config.vinylcraft.sources.all"),
+        DISCMAN_ONLY("config.vinylcraft.sources.discman"),
+        PLAYERS_ONLY("config.vinylcraft.sources.players");
 
         private final String label;
 
@@ -49,7 +49,7 @@ public final class VinylHudConfig {
         }
 
         public String label() {
-            return label;
+            return net.minecraft.network.chat.Component.translatable(label).getString();
         }
 
         public SourceMode next() {
@@ -59,8 +59,8 @@ public final class VinylHudConfig {
     }
 
     public enum AlphaMode {
-        BACKGROUND_ONLY("Solo fondo"),
-        WHOLE_HUD("Todo el HUD");
+        BACKGROUND_ONLY("config.vinylcraft.transparency.background"),
+        WHOLE_HUD("config.vinylcraft.transparency.whole_hud");
 
         private final String label;
 
@@ -69,7 +69,7 @@ public final class VinylHudConfig {
         }
 
         public String label() {
-            return label;
+            return net.minecraft.network.chat.Component.translatable(label).getString();
         }
 
         public AlphaMode next() {

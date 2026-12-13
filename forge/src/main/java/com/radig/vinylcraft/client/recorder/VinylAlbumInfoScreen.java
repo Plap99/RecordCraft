@@ -44,7 +44,7 @@ public final class VinylAlbumInfoScreen extends Screen {
     private final List<Button> trackEditButtons = new ArrayList<>();
 
     public VinylAlbumInfoScreen(BlockPos recorderPos) {
-        super(Component.literal("VinylCraft - Información del álbum"));
+        super(Component.translatable("screen.recordcraft.album_info.title"));
         this.recorderPos = recorderPos.immutable();
     }
 
@@ -56,7 +56,7 @@ public final class VinylAlbumInfoScreen extends Screen {
 
         addRenderableWidget(
                 Button.builder(
-                        Component.literal("Cerrar"),
+                        Component.translatable("gui.recordcraft.close"),
                         b -> onClose()
                 )
                 .bounds(
@@ -144,7 +144,7 @@ public final class VinylAlbumInfoScreen extends Screen {
         minecraft.gui.setScreen(
                 new VinylTextEditScreen(
                         this,
-                        "Editar título del álbum",
+                        Component.translatable("screen.recordcraft.album_info.edit_title").getString(),
                         album.title(),
                         value -> {
                             AlbumData latest = ModAlbums.get(album.id());
@@ -175,7 +175,7 @@ public final class VinylAlbumInfoScreen extends Screen {
         minecraft.gui.setScreen(
                 new VinylTextEditScreen(
                         this,
-                        "Editar artista",
+                        Component.translatable("screen.recordcraft.album_info.edit_artist").getString(),
                         album.artist(),
                         value -> {
                             AlbumData latest = ModAlbums.get(album.id());
@@ -213,7 +213,7 @@ public final class VinylAlbumInfoScreen extends Screen {
         minecraft.gui.setScreen(
                 new VinylTextEditScreen(
                         this,
-                        "Editar nombre de pista " + (trackIndex + 1),
+                        Component.translatable("screen.recordcraft.album_info.edit_track", trackIndex + 1).getString(),
                         track.title(),
                         value -> updateTrackTitle(album.id(), trackIndex, value)
                 )
@@ -300,7 +300,7 @@ public final class VinylAlbumInfoScreen extends Screen {
             wallSize = VinylData.getWallSize(recorder.getVinyl());
         }
 
-        return Component.literal("Cuadro: " + wallSize + "x" + wallSize);
+        return Component.translatable("screen.recordcraft.album_info.frame", wallSize, wallSize);
     }
 
     private VinylRecorderBlockEntity currentRecorder() {
@@ -342,7 +342,7 @@ public final class VinylAlbumInfoScreen extends Screen {
 
         graphics.centeredText(
                 font,
-                "Información del vinilo",
+                Component.translatable("screen.recordcraft.album_info.heading").getString(),
                 width / 2,
                 18,
                 0xFFFFFFFF
@@ -359,7 +359,7 @@ public final class VinylAlbumInfoScreen extends Screen {
         if (album == null) {
             graphics.centeredText(
                     font,
-                    "No se encontraron datos para este disco",
+                    Component.translatable("screen.recordcraft.album_info.no_data").getString(),
                     width / 2,
                     layout.top() + 20,
                     0xFFFF9999
@@ -414,10 +414,7 @@ public final class VinylAlbumInfoScreen extends Screen {
 
         graphics.text(
                 font,
-                "Pistas: "
-                        + album.trackCount()
-                        + "   •   Total: "
-                        + format(album.totalDurationMillis()),
+                Component.translatable("screen.recordcraft.album_info.tracks", album.trackCount(), format(album.totalDurationMillis())).getString(),
                 layout.detailsX(),
                 layout.top() + 76,
                 0xFFBBBBBB,

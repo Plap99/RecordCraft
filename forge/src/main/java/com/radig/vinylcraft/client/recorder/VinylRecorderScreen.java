@@ -52,7 +52,7 @@ public class VinylRecorderScreen extends Screen {
     }
 
     VinylRecorderScreen(VinylRecorderDraft draft) {
-        super(Component.literal("Grabador de vinilos"));
+        super(Component.translatable("screen.recordcraft.recorder.title"));
         this.draft = draft;
     }
 
@@ -94,7 +94,7 @@ public class VinylRecorderScreen extends Screen {
                         CONTENT_TOP,
                         buttonWidth,
                         20,
-                        Component.literal("+ Pista"),
+                        Component.translatable("gui.recordcraft.add_track"),
                         button -> addSelectedTrack(),
                         RecorderColorButton.Theme.GREEN
                 )
@@ -106,7 +106,7 @@ public class VinylRecorderScreen extends Screen {
                         CONTENT_TOP,
                         buttonWidth,
                         20,
-                        Component.literal("- Quitar"),
+                        Component.translatable("gui.recordcraft.remove"),
                         button -> removeSelectedTrack(),
                         RecorderColorButton.Theme.RED
                 )
@@ -114,7 +114,7 @@ public class VinylRecorderScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(
-                        Component.literal("Carpetas"),
+                        Component.translatable("gui.recordcraft.folders"),
                         button -> openLibraryManager()
                 )
                 .bounds(
@@ -129,16 +129,16 @@ public class VinylRecorderScreen extends Screen {
         // Segunda fila: carpeta completa y orden manual de pistas.
         addFolderButton = this.addRenderableWidget(
                 new RecorderColorButton(rowX, CONTENT_TOP + 24,
-                        buttonWidth, 20, Component.literal("+ Carpeta"),
+                        buttonWidth, 20, Component.translatable("gui.recordcraft.add_folder"),
                         button -> addSelectedFolder(), RecorderColorButton.Theme.GREEN)
         );
         moveUpButton = this.addRenderableWidget(
-                Button.builder(Component.literal("↑ Subir"), button -> moveSelectedTrack(-1))
+                Button.builder(Component.translatable("gui.recordcraft.move_up"), button -> moveSelectedTrack(-1))
                         .bounds(rowX + buttonWidth + buttonGap, CONTENT_TOP + 24,
                                 buttonWidth, 20).build()
         );
         moveDownButton = this.addRenderableWidget(
-                Button.builder(Component.literal("↓ Bajar"), button -> moveSelectedTrack(1))
+                Button.builder(Component.translatable("gui.recordcraft.move_down"), button -> moveSelectedTrack(1))
                         .bounds(rowX + (buttonWidth + buttonGap) * 2, CONTENT_TOP + 24,
                                 buttonWidth, 20).build()
         );
@@ -148,7 +148,7 @@ public class VinylRecorderScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(
-                        Component.literal("Cancelar"),
+                        Component.translatable("gui.recordcraft.cancel"),
                         button -> this.onClose()
                 )
                 .bounds(
@@ -168,7 +168,7 @@ public class VinylRecorderScreen extends Screen {
                         bottomY,
                         actionWidth,
                         20,
-                        Component.literal("Siguiente >"),
+                        Component.translatable("gui.recordcraft.next"),
                         button -> openCoverStep(),
                         RecorderColorButton.Theme.GREEN
                 )
@@ -398,7 +398,7 @@ public class VinylRecorderScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "Grabador de vinilos",
+                Component.translatable("screen.recordcraft.recorder.title").getString(),
                 this.width / 2,
                 18,
                 0xFFFFFFFF
@@ -407,7 +407,7 @@ public class VinylRecorderScreen extends Screen {
         drawTrackSection(graphics, layout);
 
         if (MusicLibraryManager.getRootFolders().isEmpty()) {
-                String message = "No hay carpetas de música configuradas.";
+                String message = Component.translatable("screen.recordcraft.recorder.no_libraries").getString();
 
                 int availableWidth = Math.max(40, layout.treeWidth() - 20);
 
@@ -426,7 +426,7 @@ public class VinylRecorderScreen extends Screen {
 
                 graphics.centeredText(
                         this.font,
-                        "Usa el botón Carpetas.",
+                        Component.translatable("screen.recordcraft.recorder.use_folders_button").getString(),
                         layout.contentX() + layout.treeWidth() / 2,
                         CONTENT_TOP + 32,
                         0xFFFFAA55
@@ -444,7 +444,7 @@ public class VinylRecorderScreen extends Screen {
 
         graphics.text(
                 this.font,
-                "Pistas seleccionadas: " + draft.selectedTracks().size(),
+                Component.translatable("screen.recordcraft.recorder.selected_tracks", draft.selectedTracks().size()).getString(),
                 x,
                 y,
                 0xFFFFFFFF,
@@ -456,7 +456,7 @@ public class VinylRecorderScreen extends Screen {
         if (draft.selectedTracks().isEmpty()) {
             graphics.text(
                     this.font,
-                    "Añade canciones desde el árbol.",
+                    Component.translatable("screen.recordcraft.recorder.add_songs_hint").getString(),
                     x,
                     y,
                     0xFF888888,
