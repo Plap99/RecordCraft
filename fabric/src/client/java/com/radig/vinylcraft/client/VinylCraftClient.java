@@ -195,7 +195,7 @@ public class VinylCraftClient implements ClientModInitializer {
                         if (stack.is(ModItems.DISCMAN)) {
                                 lines.add(
                                         Component.literal(
-                                                "Reproductor portátil de vinilos"
+                                                Component.translatable("screen.recordcraft.player_portable").getString()
                                         ).withStyle(ChatFormatting.GRAY)
                                 );
                                 return;
@@ -204,7 +204,7 @@ public class VinylCraftClient implements ClientModInitializer {
                         if (stack.getItem() instanceof HeadphonesItem) {
                                 lines.add(
                                         Component.literal(
-                                                "Audífonos estéreo"
+                                                Component.translatable("screen.recordcraft.headphones_stereo").getString()
                                         ).withStyle(ChatFormatting.GRAY)
                                 );
                                 return;
@@ -221,13 +221,13 @@ public class VinylCraftClient implements ClientModInitializer {
                         if (albumId == null) {
 
                         lines.add(
-                                Component.literal("Sin grabar")
+                                Component.translatable("screen.recordcraft.unrecorded")
                                         .withStyle(ChatFormatting.GRAY)
                         );
 
                         lines.add(
                                 Component.literal(
-                                        "Usa este vinilo para crear un álbum"
+                                        Component.translatable("screen.recordcraft.unrecorded_hint").getString()
                                 ).withStyle(ChatFormatting.DARK_GRAY)
                         );
 
@@ -239,7 +239,7 @@ public class VinylCraftClient implements ClientModInitializer {
 
                         if (album == null) {
                         lines.add(
-                                Component.literal("Álbum no disponible en esta biblioteca")
+                                Component.translatable("screen.recordcraft.album_unavailable")
                                         .withStyle(ChatFormatting.RED)
                         );
                         return;
@@ -261,10 +261,7 @@ public class VinylCraftClient implements ClientModInitializer {
 
                         lines.add(
                                 Component.literal(
-                                        tracks
-                                                + (tracks == 1
-                                                ? " pista"
-                                                : " pistas")
+                                        Component.translatable(tracks == 1 ? "screen.recordcraft.tracks.one" : "screen.recordcraft.tracks.many", tracks).getString()
                                 ).withStyle(ChatFormatting.DARK_GRAY)
                         );
 
@@ -292,7 +289,7 @@ public class VinylCraftClient implements ClientModInitializer {
 
                         lines.add(
                                 Component.literal(
-                                        "Cuadro: " + wallSize + "x" + wallSize
+                                        Component.translatable("screen.recordcraft.frame", wallSize, wallSize).getString()
                                 ).withStyle(ChatFormatting.DARK_GRAY)
                         );
 
