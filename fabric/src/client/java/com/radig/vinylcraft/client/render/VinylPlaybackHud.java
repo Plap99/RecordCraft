@@ -13,7 +13,7 @@ import com.radig.vinylcraft.music.TrackData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.RenderPipelines;`r`nimport net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /** HUD multifuente de reproducción de VinylCraft. */
@@ -305,7 +305,7 @@ public final class VinylPlaybackHud {
 
         String artist = fit(
                 font,
-                safe(album.artist(), "Artista desconocido"),
+                safe(album.artist(), Component.translatable("screen.recordcraft.cover.unknown_artist").getString()),
                 textWidth
         );
 
@@ -315,10 +315,7 @@ public final class VinylPlaybackHud {
                         + formatTicks(playback.trackDurationTicks());
 
         String trackNumber =
-                "Pista "
-                        + (playback.trackIndex() + 1)
-                        + " de "
-                        + album.trackCount();
+                Component.translatable("screen.recordcraft.discman.track_count", playback.trackIndex() + 1, album.trackCount()).getString();
 
         graphics.text(
                 font,

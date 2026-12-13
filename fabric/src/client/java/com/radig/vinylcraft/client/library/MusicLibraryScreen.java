@@ -38,7 +38,7 @@ public class MusicLibraryScreen extends Screen {
     }
 
     public MusicLibraryScreen(Screen returnScreen) {
-        super(Component.literal("Biblioteca RecordCraft"));
+        super(Component.translatable("screen.recordcraft.library.title"));
         this.returnScreen = returnScreen;
     }
 
@@ -64,7 +64,7 @@ public class MusicLibraryScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(
-                        Component.literal("+ Agregar carpeta"),
+                        Component.translatable("gui.recordcraft.add_folder"),
                         button -> addFolder()
                 )
                 .bounds(
@@ -78,7 +78,7 @@ public class MusicLibraryScreen extends Screen {
 
         removeButton =
                 Button.builder(
-                        Component.literal("- Quitar carpeta"),
+                        Component.translatable("gui.recordcraft.remove"),
                         button -> removeSelectedFolder()
                 )
                 .bounds(
@@ -97,7 +97,7 @@ public class MusicLibraryScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(
-                        Component.literal("Actualizar"),
+                        Component.translatable("gui.recordcraft.refresh"),
                         button -> {
                             MusicLibraryManager.refresh();
                             this.rebuildWidgets();
@@ -115,7 +115,7 @@ public class MusicLibraryScreen extends Screen {
 
         this.addRenderableWidget(
                 Button.builder(
-                        Component.literal("Cerrar"),
+                        Component.translatable("gui.recordcraft.close"),
                         button -> this.onClose()
                 )
                 .bounds(
@@ -402,7 +402,7 @@ public class MusicLibraryScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "Biblioteca RecordCraft",
+                Component.translatable("screen.recordcraft.library.title").getString(),
                 centerX,
                 20,
                 0xFFFFFFFF
@@ -410,7 +410,7 @@ public class MusicLibraryScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "Carpetas de música",
+                Component.translatable("screen.recordcraft.library.folders_heading").getString(),
                 centerX,
                 37,
                 0xFFAAAAAA
@@ -487,7 +487,7 @@ public class MusicLibraryScreen extends Screen {
 
             graphics.centeredText(
                     this.font,
-                    "Todavía no hay carpetas configuradas",
+                    Component.translatable("screen.recordcraft.library.no_folders").getString(),
                     emptyMessageX,
                     CONTENT_TOP + 15,
                     0xFF888888
@@ -550,7 +550,7 @@ public class MusicLibraryScreen extends Screen {
 
             graphics.centeredText(
                     this.font,
-                    "Información",
+                    Component.translatable("screen.recordcraft.library.information").getString(),
                     panelX + panelWidth / 2,
                     CONTENT_TOP + 10,
                     0xFFFFFFFF
@@ -599,7 +599,7 @@ public class MusicLibraryScreen extends Screen {
 
             graphics.centeredText(
                     this.font,
-                    "Selecciona una canción",
+                    Component.translatable("screen.recordcraft.library.select_song").getString(),
                     panelX + panelWidth / 2,
                     y + 10,
                     0xFF888888
@@ -879,7 +879,7 @@ public class MusicLibraryScreen extends Screen {
 
         drawMetadataLine(
                 graphics,
-                "Álbum: ",
+                Component.translatable("screen.recordcraft.library.album").getString(),
                 selectedMetadata.album(),
                 x,
                 y,
@@ -890,7 +890,7 @@ public class MusicLibraryScreen extends Screen {
 
         drawMetadataLine(
                 graphics,
-                "Año: ",
+                Component.translatable("screen.recordcraft.library.year").getString(),
                 String.valueOf(
                         selectedMetadata.year()
                 ),
@@ -903,7 +903,7 @@ public class MusicLibraryScreen extends Screen {
 
         drawMetadataLine(
                 graphics,
-                "Pista: ",
+                Component.translatable("screen.recordcraft.library.track").getString(),
                 String.valueOf(
                         selectedMetadata.trackNumber()
                 ),
@@ -916,7 +916,7 @@ public class MusicLibraryScreen extends Screen {
 
         drawMetadataLine(
                 graphics,
-                "Duración: ",
+                Component.translatable("screen.recordcraft.library.duration").getString(),
                 selectedMetadata.formattedDuration(),
                 x,
                 y,
@@ -991,7 +991,7 @@ public class MusicLibraryScreen extends Screen {
                 text == null
                         || text.isBlank()
         ) {
-            return "Desconocido";
+            return Component.translatable("screen.recordcraft.library.unknown").getString();
         }
 
         return text;

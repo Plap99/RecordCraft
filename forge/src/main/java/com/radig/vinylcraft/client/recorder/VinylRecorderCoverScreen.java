@@ -49,7 +49,7 @@ public class VinylRecorderCoverScreen extends Screen {
     private AlbumCoverResolver.CoverResult candidateCoverPreview;
 
     VinylRecorderCoverScreen(VinylRecorderDraft draft) {
-        super(Component.literal("Grabador de vinilos - Portada"));
+        super(Component.translatable("screen.recordcraft.cover.title"));
         this.draft = draft;
     }
 
@@ -91,7 +91,7 @@ public class VinylRecorderCoverScreen extends Screen {
                         buttonsY,
                         buttonWidth,
                         20,
-                        Component.literal("+ Elegir"),
+                        Component.translatable("gui.recordcraft.select"),
                         button -> selectCoverFromTree(),
                         RecorderColorButton.Theme.GREEN
                 )
@@ -103,7 +103,7 @@ public class VinylRecorderCoverScreen extends Screen {
                         buttonsY,
                         buttonWidth,
                         20,
-                        Component.literal("- Quitar"),
+                        Component.translatable("gui.recordcraft.remove"),
                         button -> removeCover(),
                         RecorderColorButton.Theme.RED
                 )
@@ -134,7 +134,7 @@ public class VinylRecorderCoverScreen extends Screen {
                         bottomY,
                         actionWidth,
                         20,
-                        Component.literal("● Grabar vinilo"),
+                        Component.translatable("gui.recordcraft.record_vinyl"),
                         button -> startRecording()
                 )
         );
@@ -461,7 +461,7 @@ public class VinylRecorderCoverScreen extends Screen {
         String albumTitle =
                 first != null && first.hasAlbum()
                         ? first.album()
-                        : "Álbum personalizado";
+                        : Component.translatable("screen.recordcraft.cover.custom_album").getString();
 
         String artist = resolveAlbumArtist(metadataList);
 
@@ -500,12 +500,12 @@ public class VinylRecorderCoverScreen extends Screen {
             }
 
             if (!resolved.equalsIgnoreCase(candidate)) {
-                return "Varios artistas";
+                return Component.translatable("screen.recordcraft.cover.various_artists").getString();
             }
         }
 
         return resolved.isBlank()
-                ? "Artista desconocido"
+                ? Component.translatable("screen.recordcraft.cover.unknown_artist").getString()
                 : resolved;
     }
 
@@ -538,7 +538,7 @@ public class VinylRecorderCoverScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "Grabador de vinilos · Portada",
+                Component.translatable("screen.recordcraft.cover.title").getString(),
                 this.width / 2,
                 18,
                 0xFFFFFFFF
@@ -555,7 +555,7 @@ public class VinylRecorderCoverScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                "Portada del álbum",
+                Component.translatable("screen.recordcraft.cover.album_cover").getString(),
                 centerX,
                 CONTENT_TOP + 10,
                 0xFFFFFFFF
@@ -602,13 +602,13 @@ public class VinylRecorderCoverScreen extends Screen {
         int statusColor;
 
         if (candidateCoverPreview != null) {
-            status = "Vista de selección";
+            status = Component.translatable("screen.recordcraft.cover.select_view").getString();
             statusColor = 0xFFAAAAAA;
         } else if (draft.selectedCoverPath() != null) {
-            status = "✓ Portada elegida";
+            status = Component.translatable("screen.recordcraft.cover.cover_selected").getString();
             statusColor = 0xFF77DD88;
         } else {
-            status = "Selecciona una imagen o una canción con portada";
+            status = Component.translatable("screen.recordcraft.cover.select_image_hint").getString();
             statusColor = 0xFF888888;
         }
 
@@ -627,7 +627,7 @@ public class VinylRecorderCoverScreen extends Screen {
 
         graphics.centeredText(
                 this.font,
-                draft.selectedTracks().size() + " pista(s) seleccionada(s)",
+                Component.translatable("screen.recordcraft.cover.tracks_selected", draft.selectedTracks().size()).getString(),
                 centerX,
                 previewY + previewSize + 18,
                 0xFFAAAAAA
