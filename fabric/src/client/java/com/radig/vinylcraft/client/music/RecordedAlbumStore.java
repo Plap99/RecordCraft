@@ -10,6 +10,8 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,13 +53,41 @@ public final class RecordedAlbumStore {
     }
 
     public static void load() {
-
         Path file = getFile();
+        Set<String> loadedIds = new HashSet<>();
+        int loaded = loadFile(file, loadedIds);
+        int imported = 0;
 
-        if (!Files.isRegularFile(file)) {
-            return;
+        // CurseForge installs each Minecraft version in a separate instance.
+        // Bring forward local albums from sibling instances so placed frames
+        // keep resolving their album IDs after an upgrade.
+        Path instanceDir = file.toAbsolutePath().normalize().getParent().getParent().getParent();
+        Path instancesDir = instanceDir.getParent();
+        if (instancesDir != null && Files.isDirectory(instancesDir)) {
+            try (var siblings = Files.list(instancesDir)) {
+                for (Path sibling : siblings.filter(Files::isDirectory).toList()) {
+                    if (sibling.equals(instanceDir)) continue;
+                    Path siblingCatalog = sibling.resolve("config").resolve("vinylcraft").resolve("albums.json");
+                    if (Files.isRegularFile(siblingCatalog)) {
+                        imported += loadFile(siblingCatalog, loadedIds);
+                    }
+                }
+            } catch (IOException exception) {
+                VinylCraft.LOGGER.warn("Could not scan sibling instances for recorded albums", exception);
+            }
         }
 
+        if (imported > 0) {
+            VinylCraft.LOGGER.info("Imported {} recorded albums from older Minecraft instances", imported);
+            saveAll();
+        }
+        if (loaded + imported > 0) {
+            VinylCraft.LOGGER.info("Loaded {} recorded VinylCraft albums in total", loaded + imported);
+        }
+    }
+
+    private static int loadFile(Path file, Set<String> loadedIds) {
+        if (!Files.isRegularFile(file)) return 0;
         try (Reader reader = Files.newBufferedReader(
                 file,
                 StandardCharsets.UTF_8
@@ -65,14 +95,14 @@ public final class RecordedAlbumStore {
             JsonElement rootElement = JsonParser.parseReader(reader);
 
             if (!rootElement.isJsonObject()) {
-                return;
+                return 0;
             }
 
             JsonObject root = rootElement.getAsJsonObject();
             JsonArray albums = root.getAsJsonArray("albums");
 
             if (albums == null) {
-                return;
+                return 0;
             }
 
             int loaded = 0;
@@ -84,7 +114,7 @@ public final class RecordedAlbumStore {
 
                 AlbumData album = parseAlbum(element.getAsJsonObject());
 
-                if (album == null || album.isEmpty()) {
+                if (album == null || album.isEmpty() || !loadedIds.add(album.id())) {
                     continue;
                 }
 
@@ -92,11 +122,7 @@ public final class RecordedAlbumStore {
                 loaded++;
             }
 
-            VinylCraft.LOGGER.info(
-                    "Loaded {} recorded VinylCraft albums from {}",
-                    loaded,
-                    file
-            );
+            return loaded;
 
         } catch (Exception exception) {
             VinylCraft.LOGGER.error(
@@ -104,6 +130,7 @@ public final class RecordedAlbumStore {
                     file,
                     exception
             );
+            return 0;
         }
     }
 

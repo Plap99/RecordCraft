@@ -149,5 +149,8 @@
   "screen.recordcraft.album_unavailable": "Album unavailable in this library",
   "screen.recordcraft.tracks.one": "%s track",
   "screen.recordcraft.tracks.many": "%s tracks",
-  "screen.recordcraft.frame": "Frame: %sx%s"
+  "screen.recordcraft.frame": "Frame: %sx%s",
+  "item.vinylcraft.recorded_vinyl": "%s - %s",
+  "block.vinylcraft.album_frame": "Album frame",
+  "screen.recordcraft.keys.duplicate": "Duplicate key: %s"
 }

@@ -1,6 +1,7 @@
 package com.radig.vinylcraft.client.mixin;
 
 import com.radig.vinylcraft.client.render.VinylPlaybackHud;
+import com.radig.vinylcraft.forge.ForgeRecordCraftClient;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -24,5 +25,6 @@ public class HudMixin {
             CallbackInfo callbackInfo) {
 
         VinylPlaybackHud.extractRenderState(graphics);
+        ForgeRecordCraftClient.renderKeyConflictHud(graphics);
     }
 }

@@ -45,6 +45,11 @@ public final class ForgeRecordCraftClient {
     private ForgeRecordCraftClient() {
     }
 
+    public static void renderKeyConflictHud(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
+        com.radig.vinylcraft.client.render.KeyConflictHud.render(graphics,
+                Minecraft.getInstance(), OPEN_HUD, OPEN_LIBRARY);
+    }
+
     public static void initialize() {
         RecordCraftClientNetworking.install(ForgeRecordCraftNetworking::sendToServer);
         RecordedAlbumStore.load();

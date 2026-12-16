@@ -1,6 +1,7 @@
 package com.radig.vinylcraft.client.mixin;
 
 import com.radig.vinylcraft.client.render.VinylPlaybackHud;
+import com.radig.vinylcraft.client.VinylCraftClient;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -22,5 +23,6 @@ public class HudMixin {
             CallbackInfo callbackInfo) {
 
         VinylPlaybackHud.extractRenderState(graphics);
+        VinylCraftClient.renderKeyConflictHud(graphics);
     }
 }

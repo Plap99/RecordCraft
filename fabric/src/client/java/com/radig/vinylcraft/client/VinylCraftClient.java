@@ -65,6 +65,10 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 
 public class VinylCraftClient implements ClientModInitializer {
+    public static void renderKeyConflictHud(net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
+        com.radig.vinylcraft.client.render.KeyConflictHud.render(graphics,
+                net.minecraft.client.Minecraft.getInstance(), OPEN_HUD_SETTINGS_KEY, OPEN_LIBRARY_KEY);
+    }
 
     @Override
     public void onInitializeClient() {

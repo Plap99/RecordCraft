@@ -73,7 +73,12 @@ public class VinylItem extends Item {
             return super.getName(stack);
         }
 
-        return Component.literal(
+        if (album.artist() == null || album.artist().isBlank()) {
+            return Component.literal(album.title());
+        }
+        return Component.translatable(
+                "item.vinylcraft.recorded_vinyl",
+                album.artist(),
                 album.title()
         );
     }
