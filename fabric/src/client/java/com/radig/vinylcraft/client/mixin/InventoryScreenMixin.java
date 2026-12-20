@@ -206,7 +206,7 @@ public abstract class InventoryScreenMixin {
         vinylcraft$nextButton.active = ready;
 
         boolean playing = state == DiscmanData.PLAYING;
-        vinylcraft$playPauseButton.setMessage(Component.literal(playing ? "Pausa" : "▶"));
+        vinylcraft$playPauseButton.setMessage(Component.literal(playing ? "Ⅱ" : "▶"));
         vinylcraft$playPauseButton.setTheme(
                 playing ? DiscmanControlButton.Theme.YELLOW : DiscmanControlButton.Theme.GREEN
         );
