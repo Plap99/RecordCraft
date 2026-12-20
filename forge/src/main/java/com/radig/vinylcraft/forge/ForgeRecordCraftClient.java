@@ -46,6 +46,12 @@ public final class ForgeRecordCraftClient {
     }
 
     public static void initialize() {
+        com.radig.vinylcraft.recorder.DiscmanClientBridge.setOpenScreen(() -> {
+            var client = net.minecraft.client.Minecraft.getInstance();
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(new com.radig.vinylcraft.client.discman.DiscmanScreen());
+            }
+        });
         RecordCraftClientNetworking.install(ForgeRecordCraftNetworking::sendToServer);
         RecordedAlbumStore.load();
         MusicLibraryConfig.load();

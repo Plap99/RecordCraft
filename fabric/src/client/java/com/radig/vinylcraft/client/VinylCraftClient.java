@@ -63,6 +63,12 @@ public class VinylCraftClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.radig.vinylcraft.recorder.DiscmanClientBridge.setOpenScreen(() -> {
+            var client = net.minecraft.client.Minecraft.getInstance();
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(new com.radig.vinylcraft.client.discman.DiscmanScreen());
+            }
+        });
         RecordCraftClientNetworking.install(net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking::send);
 
         RecordedAlbumStore.load();

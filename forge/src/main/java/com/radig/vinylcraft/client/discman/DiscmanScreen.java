@@ -25,12 +25,12 @@ import net.minecraft.world.item.ItemStack;
 /** GUI funcional de Becoya's Module. */
 public final class DiscmanScreen extends Screen {
 
-    private Button insertEjectButton;
+
     private Button previousButton;
     private Button stopButton;
     private Button playPauseButton;
     private Button nextButton;
-    private Button closeButton;
+
 
     public DiscmanScreen() {
         super(Component.translatable("screen.recordcraft.discman.title"));
@@ -66,30 +66,7 @@ public final class DiscmanScreen extends Screen {
                 button -> DiscmanSoundManager.sendAction(DiscmanActionPayload.NEXT)
         ).bounds(controlsX + (buttonWidth + gap) * 3, controlsY, buttonWidth, 20).build());
 
-        insertEjectButton = addRenderableWidget(Button.builder(
-                Component.translatable("gui.recordcraft.insert_vinyl"),
-                button -> {
-                    ItemStack discman = equippedDiscman();
-
-                    if (DiscmanData.hasVinyl(discman)) {
-                        DiscmanSoundManager.sendAction(DiscmanActionPayload.EJECT);
-                    } else {
-                        RecordCraftClientNetworking.send(
-                                new DiscmanActionPayload(
-                                        DiscmanActionPayload.INSERT,
-                                        0L
-                                )
-                        );
-                    }
-                }
-        ).bounds(
-                layout.left + layout.panelWidth / 2 - 85,
-                layout.insertY,
-                170,
-                20
-        ).build());
-
-        closeButton = addRenderableWidget(Button.builder(
+        addRenderableWidget(Button.builder(
                 Component.translatable("gui.recordcraft.close"),
                 button -> onClose()
         ).bounds(
@@ -165,7 +142,8 @@ public final class DiscmanScreen extends Screen {
                 false
         );
 
-        if (!DiscmanData.hasVinyl(discman)) {
+        ItemStack vinyl = equippedVinyl();
+        if (vinyl.isEmpty() || !VinylData.hasAlbum(vinyl)) {
             graphics.centeredText(
                     font,
                     Component.translatable("screen.recordcraft.discman.no_vinyl").getString(),
@@ -183,7 +161,7 @@ public final class DiscmanScreen extends Screen {
             return;
         }
 
-        String albumId = VinylData.getAlbumId(discman);
+        String albumId = VinylData.getAlbumId(vinyl);
         AlbumData album = albumId == null ? null : ModAlbums.get(albumId);
 
         if (album == null || album.isEmpty()) {
@@ -292,32 +270,18 @@ public final class DiscmanScreen extends Screen {
     }
 
     private void refreshControls() {
-        if (insertEjectButton == null) {
-            return;
-        }
-
         ItemStack discman = equippedDiscman();
-
-        if (discman.isEmpty()) {
-            setControlsEnabled(false);
-            insertEjectButton.active = false;
-            insertEjectButton.setMessage(Component.translatable("gui.recordcraft.insert_vinyl"));
-            return;
-        }
-
-        boolean hasVinyl = DiscmanData.hasVinyl(discman);
-        int state = DiscmanData.getState(discman);
-
-        insertEjectButton.setMessage(
-                Component.literal(hasVinyl ? "Expulsar vinilo" : "Insertar vinilo")
-        );
-        insertEjectButton.active = hasVinyl || hasRecordedVinylInInventory();
-        setControlsEnabled(hasVinyl);
-        playPauseButton.setMessage(
-                Component.literal(state == DiscmanData.PLAYING ? "Ⅱ" : "▶")
-        );
+        boolean ready = !discman.isEmpty() && !equippedVinyl().isEmpty()
+                && VinylData.hasAlbum(equippedVinyl());
+        setControlsEnabled(ready);
+        boolean playing = !discman.isEmpty() && DiscmanData.getState(discman) == DiscmanData.PLAYING;
+        playPauseButton.setMessage(Component.literal(playing ? "Ⅱ" : "▶"));
     }
 
+    private ItemStack equippedVinyl() {
+        var player = minecraft == null ? null : minecraft.player;
+        return player == null ? ItemStack.EMPTY : DiscmanData.findVinyl(player);
+    }
     private ItemStack equippedDiscman() {
         if (minecraft == null || minecraft.player == null) {
             return ItemStack.EMPTY;
