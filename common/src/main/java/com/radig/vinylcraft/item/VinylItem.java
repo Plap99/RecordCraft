@@ -7,6 +7,10 @@ import com.radig.vinylcraft.block.AlbumFrameBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import com.radig.vinylcraft.player.CreativeBecoyaEquipment;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.Item;
@@ -18,6 +22,17 @@ public class VinylItem extends Item {
         super(properties);
     }
 
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (!player.getAbilities().instabuild || !VinylData.hasAlbum(player.getItemInHand(hand))) {
+            return super.use(level, player, hand);
+        }
+        if (!level.isClientSide()) {
+            CreativeBecoyaEquipment.equip(player, hand, CreativeBecoyaEquipment.Slot.VINYL);
+        }
+        return InteractionResult.SUCCESS;
+    }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
